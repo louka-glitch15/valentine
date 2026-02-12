@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cassandra veux tu être ma valentine ? 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rose:       #e8556d;
+      --rose-light: #f2a0b0;
+      --rose-pale:  #fde8ec;
+      --cream:      #fff8f0;
+      --dark:       #2a1a1f;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--dark);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* ── Fond animé ── */
+    .bg-gradient {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(ellipse at 20% 30%, #fde8ec 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 70%, #fce4f0 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 50%, var(--cream) 30%, #fff0f5 100%);
+      animation: bgShift 8s ease-in-out infinite alternate;
+    }
+    @keyframes bgShift {
+      0%  { filter: hue-rotate(0deg) brightness(1); }
+      100%{ filter: hue-rotate(10deg) brightness(1.03); }
+    }
+
+    /* ── Pétales ── */
+    .petals-container {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 0; overflow: hidden;
+    }
+    .petal {
+      position: absolute; top: -60px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%  { transform: translateY(0) rotateZ(0deg); opacity:.8; }
+      100%{ transform: translateY(110vh) rotateZ(540deg); opacity:0; }
+    }
+
+    /* ── Carte ── */
+    .card {
+      position: relative; z-index: 10;
+      max-width: 660px; margin: 0 auto;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 3rem 2rem; gap: 2rem;
+    }
+
+    .heart-icon {
+      font-size: clamp(4rem, 12vw, 7rem);
+      animation: heartbeat 1.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(232,85,109,.5));
+      line-height: 1; user-select: none;
+    }
+    @keyframes heartbeat {
+      0%,100%{ transform:scale(1); }
+      14%    { transform:scale(1.18); }
+      28%    { transform:scale(1); }
+      42%    { transform:scale(1.1); }
+      70%    { transform:scale(1); }
+    }
+
+    .tagline {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.2rem, 4vw, 1.7rem);
+      color: var(--rose); letter-spacing:.04em;
+      text-align: center;
+      animation: fadeUp .9s ease both;
+    }
+    .question {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      font-weight: 700; text-align: center; line-height: 1.2;
+      color: var(--dark);
+      animation: fadeUp 1.1s .15s ease both;
+      text-shadow: 2px 4px 12px rgba(232,85,109,.15);
+    }
+    .question span { color: var(--rose); font-style: italic; }
+
+    .sub {
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      font-style: italic; color: #7a4f58;
+      text-align: center; max-width: 420px; line-height: 1.65;
+      animation: fadeUp 1.1s .3s ease both;
+    }
+
+    @keyframes fadeUp {
+      from{ opacity:0; transform:translateY(24px); }
+      to  { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── Boutons ── */
+    .btns {
+      display: flex; gap: 1.4rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 1.1s .5s ease both;
+    }
+
+    .btn {
+      padding: .95rem 2.4rem;
+      border-radius: 50px; border: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600; letter-spacing:.05em;
+      cursor: pointer;
+      /* ✅ Clé pour mobile : supprime le délai de 300ms et le flash */
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: transform .18s, box-shadow .18s, opacity .15s;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--rose) 0%, #c0304a 100%);
+      color: #fff;
+      box-shadow: 0 6px 28px rgba(232,85,109,.45), 0 2px 6px rgba(0,0,0,.1);
+    }
+    .btn-yes:hover  { transform:translateY(-4px) scale(1.04); box-shadow:0 14px 36px rgba(232,85,109,.55); }
+    .btn-yes:active { transform:scale(.96); opacity:.85; }
+
+    .btn-no {
+      background: transparent;
+      color: var(--rose);
+      border: 2px solid var(--rose-light);
+    }
+    .btn-no:hover  { background:var(--rose-pale); transform:translateY(-2px); border-color:var(--rose); }
+    .btn-no:active { transform:scale(.96); opacity:.8; }
+
+    /* ── Overlay commun ── */
+    .overlay, .overlay-no {
+      display: none;
+      position: fixed; inset: 0; z-index: 100;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 1.6rem;
+      padding: 2rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .overlay.active, .overlay-no.active {
+      display: flex;
+      animation: overlayIn .5s cubic-bezier(.23,1,.32,1) both;
+    }
+    @keyframes overlayIn {
+      from{ opacity:0; transform:scale(.95); }
+      to  { opacity:1; transform:scale(1); }
+    }
+
+    /* ── Overlay Oui ── */
+    .overlay {
+      background: linear-gradient(160deg, #fff0f5 0%, #ffe4ee 50%, #ffd6e7 100%);
+    }
+
+    .overlay-hearts {
+      font-size: 3.5rem; user-select: none;
+      animation: heartbeat 1.2s ease infinite;
+      filter: drop-shadow(0 0 20px rgba(232,85,109,.6));
+    }
+    .love-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 8vw, 3.8rem);
+      color: var(--rose); text-align: center;
+    }
+    .love-msg {
+      max-width: 520px; width: 100%;
+      font-size: clamp(1rem, 2.8vw, 1.4rem);
+      font-style: italic; line-height: 1.8;
+      text-align: center; color: #5a2d3a;
+      background: rgba(255,255,255,.6);
+      border: 1px solid rgba(232,85,109,.2);
+      padding: 1.6rem; border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(232,85,109,.12);
+    }
+    .love-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem; color: var(--rose); text-align: center;
+    }
+
+    /* ── Overlay Non ── */
+    .overlay-no { background: rgba(0,0,0,.85); }
+
+    .overlay-no img {
+      max-width: min(88vw, 480px); max-height: 58vh;
+      object-fit: contain; border-radius: 18px;
+      border: 4px solid var(--rose-light);
+      box-shadow: 0 0 50px rgba(232,85,109,.5);
+      animation: wiggle 1s .3s ease both;
+    }
+    @keyframes wiggle {
+      0%,100%{ transform:rotate(0deg); }
+      20%    { transform:rotate(-3deg); }
+      40%    { transform:rotate(3deg); }
+      60%    { transform:rotate(-2deg); }
+      80%    { transform:rotate(2deg); }
+    }
+    .no-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 5vw, 2.2rem);
+      color: var(--rose-light); text-align: center;
+    }
+
+    /* ── Bouton fermer ── */
+    .close-overlay {
+      padding: .9rem 2.2rem;
+      border-radius: 50px;
+      background: transparent;
+      border: 2px solid var(--rose-light);
+      color: var(--rose);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: background .2s, transform .2s, opacity .15s;
+    }
+    .close-overlay:hover  { background:var(--rose-pale); transform:scale(1.04); }
+    .close-overlay:active { transform:scale(.96); opacity:.8; }
+
+    /* ── Confettis ── */
+    .confetti {
+      position: fixed; pointer-events: none;
+      animation: confettiFall 2.5s ease-out forwards; z-index: 200;
+    }
+    @keyframes confettiFall {
+      0%  { transform:translateY(0) rotateZ(0deg); opacity:1; }
+      100%{ transform:translateY(70vh) rotateZ(540deg); opacity:0; }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 480px) {
+      .btns { flex-direction:column; width:100%; max-width:300px; }
+      .btn  { width:100%; text-align:center; font-size:1.1rem; }
+      .love-msg { padding:1.1rem; }
+      .close-overlay { width:100%; max-width:280px; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-gradient"></div>
+  <div class="petals-container" id="petals"></div>
+
+  <!-- ══ PAGE PRINCIPALE ══ -->
+  <div class="card">
+    <div class="heart-icon">💖</div>
+    <p class="tagline">✨ j'y ai passé du temps mais tu le merite mon amour ✨</p>
+    <h1 class="question">Veux-tu être<br/><span>ma Valentine&nbsp;?</span></h1>
+    <p class="sub">
+      Je cherchais les plus beaux mots du monde,<br/>
+      mais aucun n'est assez grand pour ce que je ressens pour toi.
+    </p>
+    <div class="btns">
+      <button class="btn btn-yes" id="btn-yes">💌 &nbsp;Oui, avec tout mon cœur !</button>
+      <button class="btn btn-no"  id="btn-no" >🥺 &nbsp;Non…</button>
+    </div>
+  </div>
+
+  <!-- ══ OVERLAY OUI ══ -->
+  <div class="overlay" id="overlay-yes">
+    <div class="overlay-hearts">💕</div>
+    <div class="love-title">Je savais que tu dirais oui… 🌹</div>
+    <div class="love-msg">
+      Mon amour,<br/><br/>
+     A l'heure ou j'écris ce message toi et moi ça fais maintenant 2 ans que notre vie a été chamboulé, mais de la meuilleur des manières du monde
+     2 ans que je partage ma vie et mon bonheur avec toi, notre relation est la meuilleur chose qui me soit arriver dans une vie remplie de mesaventures
+     A t'es coté j'ai l'impression que tous est simple et que tous deviens de plus en plus beau
+     merci d'avoir cliquer sur oui, merci d'avoir dis oui en cet nuit de nouvel an, tu a améliorer ma vie d'une façon que je n'aurais jamais imaginé et pour tous ça je te remercie infiniment 
+     je t'aime d'un amour inconditionel ne l'oublie jamais. ✨
+    </div>
+    <div class="love-sign">— À toi, pour toujours 💗</div>
+    <button class="close-overlay" id="close-yes">← Revenir à la page 💌</button>
+  </div>
+
+  <!-- ══ OVERLAY NON ══ -->
+  <div class="overlay-no" id="overlay-no">
+    <img src="chat.jpg" alt="Réaction de chaton" onerror="this.style.display='none'" />
+    <div class="no-caption">T'as osé cliquer Non ?! 😿💔</div>
+    <button class="close-overlay" id="close-no" style="color:#f4a8bc;border-color:#f4a8bc;">
+      Oups… je change d'avis ! 💕
+    </button>
+  </div>
+
+  <script>
+    /* ── Pétales ── */
+    const petalContainer = document.getElementById('petals');
+    const COLORS = ['#f7c5d0','#f4a8bc','#e88fa8','#fde8ec','#f2a0b0'];
+    const SIZES  = [10, 14, 18, 22, 12];
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const s = SIZES[Math.floor(Math.random()*SIZES.length)];
+      p.style.cssText = `
+        left:${Math.random()*105-2}%;
+        width:${s}px; height:${s*1.3}px;
+        background:${COLORS[Math.floor(Math.random()*COLORS.length)]};
+        border-radius:${Math.random()>.5?'150% 0 150% 0':'0 150% 0 150%'};
+        animation-duration:${6+Math.random()*8}s;
+        animation-delay:${-Math.random()*12}s;
+        opacity:${.4+Math.random()*.5};
+      `;
+      petalContainer.appendChild(p);
+    }
+
+    /* ── Confettis ── */
+    function launchConfetti() {
+      const colors = ['#e8556d','#f7c5d0','#c9965a','#ffd1dc','#ff9eb5'];
+      for (let i = 0; i < 55; i++) {
+        setTimeout(function() {
+          const c = document.createElement('div');
+          c.className = 'confetti';
+          c.style.cssText = `
+            left:${Math.random()*100}vw; top:0;
+            background:${colors[Math.floor(Math.random()*colors.length)]};
+            width:${6+Math.random()*10}px; height:${6+Math.random()*10}px;
+            border-radius:${Math.random()>.5?'50%':'3px'};
+            animation-delay:${Math.random()*.8}s;
+            animation-duration:${1.8+Math.random()*1.5}s;
+          `;
+          document.body.appendChild(c);
+          c.addEventListener('animationend', function(){ c.remove(); });
+        }, i * 35);
+      }
+    }
+
+    /* ── Overlay helpers ── */
+    function open(id)  { document.getElementById(id).classList.add('active'); }
+    function close(id) { document.getElementById(id).classList.remove('active'); }
+
+    /* ── Événements — addEventListener fonctionne sur mobile ET desktop ── */
+    document.getElementById('btn-yes').addEventListener('click', function() {
+      open('overlay-yes');
+      launchConfetti();
+    });
+    document.getElementById('btn-no').addEventListener('click', function() {
+      open('overlay-no');
+    });
+    document.getElementById('close-yes').addEventListener('click', function() {
+      close('overlay-yes');
+    });
+    document.getElementById('close-no').addEventListener('click', function() {
+      close('overlay-no');
+    });
+
+    /* Échap (desktop) */
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') { close('overlay-yes'); close('overlay-no'); }
+    });
+  </script>
+</body>
+</html>
